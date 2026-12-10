@@ -12,6 +12,7 @@ import org.firstinspires.ftc.teamcode.SubSystems.IndexerSub;
 import org.firstinspires.ftc.teamcode.SubSystems.IntakeSub;
 import org.firstinspires.ftc.teamcode.SubSystems.LimelightSub;
 import org.firstinspires.ftc.teamcode.SubSystems.OuttakeSub;
+import org.firstinspires.ftc.teamcode.SubSystems.SoundSub;
 import org.firstinspires.ftc.teamcode.SubSystems.ValuesSub;
 
 
@@ -24,6 +25,7 @@ public class TeleopMain extends OpMode {
     OuttakeSub outtake;
     IndexerSub indexer;
     LimelightSub limelight;
+    SoundSub sound;
 
 
     //MOTOARE//
@@ -45,10 +47,12 @@ public class TeleopMain extends OpMode {
         outtake = new OuttakeSub(hardwareMap);
         indexer = new IndexerSub(hardwareMap , drive);
         limelight = new LimelightSub(hardwareMap);
+        sound = new SoundSub(hardwareMap);
 
 
         outtake.setPIDF();
         intake.setPIDF();
+        sound.playInitSound();
 
 
 
@@ -73,7 +77,7 @@ public class TeleopMain extends OpMode {
             FinalAxial = -gamepad1.left_stick_y;
         }
 
-            drive.drive(
+        drive.drive(
                     FinalAxial,
                     FinalLateral,
                     FinalYaw,
